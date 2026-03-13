@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Finnegan's Great Escape — St. Patrick's Day Math Mystery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<script>
+/* ============================================================
+   ✏️  TEACHER EDIT ZONE — All story & math content is here!
+   ============================================================
+   You can safely change:
+     - narrative: The story text students read at each station
+     - question:  The math problem students must solve
+     - answer:    The correct answer (type-in stations)
+     - hint:      The hint shown when students click "Show Hint"
+     - successText: What students read when they get it right
+     - For multiple choice: options, correctOption, deadEnds
+   
+   ⚠️  Do NOT change the words: type, id, emoji
+   ⚠️  Answers for type-in stations are NOT case sensitive,
+       but must match exactly (e.g. "1/8" not "2/16")
+   ============================================================ */
+
+const STATIONS = [
+
+  /* ---------- STATION 1 ---------- */
+  {
+    id: 1,
+    type: "typein",              // "typein" = student types exact answer
+    location: "Town Square",
+    emoji: "🏛️",
+    sighting: "Witness spotted him here — 2 minutes ago!",
+    mathTopic: "Unit Rates",
+
+    narrative:
+      `You arrive at Town Square just in time to catch a breathless witness — old Mrs. Murphy, still clutching her shamrock scone.\n\n"I saw him! That sneaky little thief bolted right through here! He was running past 4 buildings every 6 minutes. I watched him for a full 18 minutes before he disappeared around the corner!"`,
+
+    question:
+      "At that rate, how many buildings did Finnegan pass in 18 minutes?",
+
+    hint:
+      "💡 Set up a ratio: 4 buildings / 6 minutes = ? buildings / 18 minutes. What do you multiply 6 by to get 18? Multiply the top by the same number.",
+
+    answer: "12",   // ✏️ Change this if you change the problem
+
+    successText:
+      "12 buildings! You race down Clover Street counting doorways, and at #12 you find a tiny green boot print pressed into the mud — pointing straight toward the Clover Café!"
+  },
+
+
+  /* ---------- STATION 2 ---------- */
+  {
+    id: 2,
+    type: "multiplechoice",      // "multiplechoice" = wrong answers go to dead ends
+    location: "The Clover Café",
+    emoji: "☕",
+    sighting: "The chef is still holding the spatula!",
+    mathTopic: "Ratios",
+
+    narrative:
+      `You burst through the café door. The chef immediately points a spatula at you.\n\n"That tiny menace ordered 24 shamrock pancakes! Our recipe calls for 1.5 cups of batter for every 4 pancakes. He ate half the stack, scribbled a table number on a napkin, and told me only someone who could solve it deserved to find his next clue!"`,
+
+    question:
+      "The café uses 1.5 cups of batter for every 4 pancakes. How many cups are needed for 24 pancakes?",
+
+    hint:
+      "💡 For every 4 pancakes you need 1.5 cups. How many groups of 4 are in 24? Multiply that number by 1.5.",
+
+    // ✏️ You can change these options — just keep 4 entries
+    options: [
+      { value: "A", label: "6 cups"  },
+      { value: "B", label: "9 cups"  },
+      { value: "C", label: "12 cups" },
+      { value: "D", label: "8 cups"  }
+    ],
+
+    correctOption: "B",   // ✏️ Must match the value of the correct option above
+
+    successText:
+      "9 cups! You find a crumpled napkin under the salt shaker at Table 9. Finnegan's scrawl reads: \"Nice work, Smartypants. Try catching me at O'Malley's — if you can afford it! 😄\"",
+
+    // ✏️ Write a dead-end message for each WRONG answer
+    deadEnds: {
+      "A": { location: "Table 6",  text: "You check Table 6... nothing but a sticky menu and leftover crumbs. Your ratio is off — go back and set it up again!" },
+      "C": { location: "Table 12", text: "Table 12, back corner. Also empty. Just a very confused tourist. Check your multiplication and try again!" },
+      "D": { location: "Table 8",  text: "Table 8. A man with a large newspaper gives you a deeply suspicious look. No note anywhere. Recheck those cups and head back!" }
+    }
+  },
+
+
+  /* ---------- STATION 3 ---------- */
+  {
+    id: 3,
+    type: "typein",
+    location: "O'Malley's General Store",
+    emoji: "🛒",
+    sighting: "The cashier is still fuming!",
+    mathTopic: "Percents (Discount + Sales Tax)",
+
+    narrative:
+      `The bell above the door is still swinging when you arrive. The cashier looks like she's about to explode.\n\n"He waltzed in, grabbed a sparkly green vest — originally $24.00, marked 25% off — and had the nerve to make me calculate his 8% sales tax on the sale price out loud. 'Good practice for you,' he said! I've been running this shop for 30 years! The total he paid opens that lockbox."`,
+
+    question:
+      "The vest costs $24.00 and is 25% off. Finnegan then pays 8% sales tax on the discounted price.\n\nWhat is his total? (Enter as a decimal, no dollar sign — example: 5.32)",
+
+    hint:
+      "💡 Step 1: Find 25% of $24 — that's the discount. Step 2: Subtract the discount to get the sale price. Step 3: Find 8% of the sale price — that's the tax. Step 4: Add the tax to the sale price.",
+
+    answer: "19.44",
+
+    successText:
+      "$19.44! You punch 1-9-4-4 into the lockbox. It clicks open. Inside, a note: \"Head to the Old Stone Bridge. Watch your step — I may have left it a little slippery. 🍀\""
+  },
+
+
+  /* ---------- STATION 4 ---------- */
+  {
+    id: 4,
+    type: "multiplechoice",
+    location: "Old Stone Bridge",
+    emoji: "🌉",
+    sighting: "A fisherman saw the whole thing!",
+    mathTopic: "Area of Composite Figures",
+
+    narrative:
+      `A fisherman on the bank is still chuckling to himself when you arrive.\n\n"Oh, he danced a full jig right out in the middle! Said he carved his next clue into a specific flagstone — the one that matches the area of this bridge deck, after the notch was cut from the corner for a support beam years back."\n\nHe sketches it out: a rectangle 10 ft × 8 ft with a 2 ft × 3 ft notch cut from one corner.`,
+
+    question:
+      "What is the area of the bridge deck after the notch is removed?\n(The deck is 10 ft × 8 ft with a 2 ft × 3 ft corner removed.)",
+
+    hint:
+      "💡 Find the full rectangle area first (length × width). Then find the small notch area. Subtract the notch from the total.",
+
+    options: [
+      { value: "A", label: "80 sq ft" },
+      { value: "B", label: "74 sq ft" },
+      { value: "C", label: "76 sq ft" },
+      { value: "D", label: "68 sq ft" }
+    ],
+
+    correctOption: "B",
+
+    successText:
+      "74 sq ft! You find flagstone #74 and flip it over. Scratched underneath in tiny letters: \"Follow the gold dust into Whispering Willow Trail. 👣\"",
+
+    deadEnds: {
+      "A": { location: "Flagstone #80 (Over the Edge!)", text: "Flagstone #80 would be past the railing... and into the river. Cold. Wet. You forgot to subtract the notch! Dry off and head back." },
+      "C": { location: "Flagstone #76",                  text: "Nothing underneath flagstone #76 but a very confused earthworm. Check your notch area and try again!" },
+      "D": { location: "Flagstone #68",                  text: "Under flagstone #68: one startled worm and nothing else. Recheck your subtraction and head back!" }
+    }
+  },
+
+
+  /* ---------- STATION 5 ---------- */
+  {
+    id: 5,
+    type: "typein",
+    location: "Whispering Willow Trail",
+    emoji: "🌲",
+    sighting: "A note pinned to a tree!",
+    mathTopic: "Dividing Fractions",
+
+    narrative:
+      `Tiny boot prints in the mud lead you deeper into the trail. Pinned to a willow tree is a note in Finnegan's loopy handwriting:\n\n"I got hungry and ate 1/4 of a lucky loaf of bread. I hid the remaining 3/4 in 6 equal spots along this trail.\n\nFigure out what fraction of the WHOLE loaf each piece is — the numerator of your answer tells you which shop past the trail exit to visit next.\n\nP.S. — Don't eat my bread. It's MINE. 🍞"`,
+
+    question:
+      "Finnegan hid 3/4 of a loaf in 6 equal pieces. What fraction of the whole loaf is each piece?\n\nEnter as a simplified fraction (example: 2/3)",
+
+    hint:
+      "💡 Dividing a fraction by a whole number: (3/4) ÷ 6 = (3/4) × (1/6). Multiply straight across, then simplify.",
+
+    answer: "1/8",
+
+    successText:
+      "1/8 of the loaf — and the numerator is 1! That means the FIRST shop past the trail exit. You push through the trees and there it is: Rainbow Ridge Gas Station!"
+  },
+
+
+  /* ---------- STATION 6 ---------- */
+  {
+    id: 6,
+    type: "multiplechoice",
+    location: "Rainbow Ridge Gas Station",
+    emoji: "⛽",
+    sighting: "The attendant is still counting change!",
+    mathTopic: "Decimal Operations",
+
+    narrative:
+      `The attendant stares at his register like it personally offended him.\n\n"Tiny fella. Enormous green hat. He bought 5.5 gallons of gas at $3.20 per gallon, paid with a $20 bill, and insisted I count every cent of change out loud. EVERY. CENT. Then he stuffed a note in the change drawer and sped off toward the market!"`,
+
+    question:
+      "Finnegan buys 5.5 gallons at $3.20 per gallon and pays with a $20.00 bill.\n\nHow much change does he receive?",
+
+    hint:
+      "💡 First find the total cost: 5.5 × $3.20. Then subtract from $20.00 to find the change.",
+
+    options: [
+      { value: "A", label: "$2.40" },
+      { value: "B", label: "$2.60" },
+      { value: "C", label: "$3.40" },
+      { value: "D", label: "$1.80" }
+    ],
+
+    correctOption: "A",
+
+    successText:
+      "You dig the note from the $2.40 slot in the change drawer. It reads: \"You're better than I expected. Head to Lucky Finds Market — ask about the snow globes. 😏\"",
+
+    deadEnds: {
+      "B": { location: "Wrong Drawer ($2.60)", text: "Nothing in the $2.60 slot. Are you sure about 5.5 × $3.20? Try that multiplication again and head back!" },
+      "C": { location: "Wrong Drawer ($3.40)", text: "That drawer is completely empty. Double-check: 5.5 × $3.20 = ?, then subtract from $20. Head back!" },
+      "D": { location: "Wrong Drawer ($1.80)", text: "Nothing here. Recheck your decimal multiplication — something's off. Head back!" }
+    }
+  },
+
+
+  /* ---------- STATION 7 ---------- */
+  {
+    id: 7,
+    type: "typein",
+    location: "Lucky Finds Market",
+    emoji: "🏪",
+    sighting: "Total chaos inside!",
+    mathTopic: "Proportions",
+
+    narrative:
+      `Lucky Finds Market looks like a tornado tore through it. Every shelf rearranged. Snow globes everywhere. The manager is absolutely red in the face.\n\n"He shuffled ALL my shamrock snow globes, then locked his next clue in a numbered box! Said: 'The ratio of green to clear is 3:5, and there are 40 total. How many are green? THAT'S your box number.' I've been trying for 20 MINUTES."`,
+
+    question:
+      "The ratio of green to clear snow globes is 3:5. There are 40 snow globes total.\n\nHow many are green?",
+
+    hint:
+      "💡 Add the ratio parts: 3 + 5 = 8 total parts. Green is 3 out of every 8. Find (3/8) × 40.",
+
+    answer: "15",
+
+    successText:
+      "Box #15 pops open! Inside: \"Alright, alright — you're good. Meet me at the End of the Rainbow. This is your last chance for the gold. ☘️🌈\""
+  },
+
+
+  /* ---------- STATION 8 — FINAL ---------- */
+  {
+    id: 8,
+    type: "typein",
+    location: "End of the Rainbow",
+    emoji: "🌈",
+    sighting: "There he is — FINNEGAN!",
+    mathTopic: "Multi-Step Challenge",
+
+    narrative:
+      `You arrive at the End of the Rainbow — and there he is. Finnegan, arms crossed, standing right next to the glittering Pot of Gold. He looks equal parts smug and genuinely impressed.\n\n"Well, well, well. You actually made it. I didn't think you'd survive the bridge, honestly. Remember tracking me all the way to building number twelve back at Town Square?"\n\nHe holds up a glowing scroll and grins.\n\n"One. Last. Problem. Get it right and the gold is yours. Get it wrong... and I vanish. Forever."`,
+
+    question:
+      "Finnegan's garden measures 9 ft × 6 ft. He uses 60% of it for lucky clovers. He then divides that clover section equally among 4 leprechaun friends.\n\nWhat is each friend's share in square feet?\n\nEnter as a decimal (example: 3.6)",
+
+    hint:
+      "💡 Step 1: Total area = 9 × 6. Step 2: Find 60% of that area. Step 3: Divide the clover area equally among 4 friends.",
+
+    answer: "8.1",
+
+    successText:
+      `Finnegan reads your answer. He stares at it. Then at you. Then back at the answer.\n\nThe smugness drains slowly and painfully from his face.\n\n"...Fine. You win. This time."\n\nHe kicks the Pot of Gold across the grass toward you. Eight stations, eight problems, one very grumpy leprechaun — and the gold is SAFE! 🎉☘️🌈`
+  }
+
+];
+/* ============================================================
+   END OF TEACHER EDIT ZONE — Don't edit below this line
+   unless you know what you're doing!
+   ============================================================ */
+
+
+// ---- APP STATE ----
+let currentIdx   = 0;
+let screen       = "intro";   // intro | playing | dead | success | complete
+let mistakeCount = 0;
+let completedIds = [];
+let deadEndInfo  = null;
+
+// ---- RENDER ENGINE ----
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = buildScreen();
+  attachEvents();
+}
+
+function buildDots() {
+  return STATIONS.map((s, i) => {
+    let cls = "dot";
+    if (completedIds.includes(i)) cls += " done";
+    else if (i === currentIdx && screen === "playing") cls += " current";
+    return `<div class="${cls}" title="Station ${i+1}: ${s.location}"></div>`;
+  }).join("");
+}
+
+function buildScreen() {
+  const header = `
+    <div class="header">
+      <div class="title">☘️ FINNEGAN'S GREAT ESCAPE ☘️</div>
+      <div class="subtitle">A St. Patrick's Day Math Mystery</div>
+      ${screen !== "intro" && screen !== "complete" ? `<div class="dots">${buildDots()}</div>` : ""}
+    </div>`;
+
+  if (screen === "intro")    return header + buildIntro();
+  if (screen === "playing")  return header + buildPlaying();
+  if (screen === "dead")     return header + buildDead();
+  if (screen === "success")  return header + buildSuccess();
+  if (screen === "complete") return header + buildComplete();
+  return header;
+}
+
+function buildIntro() {
+  return `
+    <div class="card intro-card">
+      <div class="big-emoji">🏃💨</div>
+      <p>Finnegan the leprechaun has done the unthinkable — he's stolen the town's legendary Pot of Gold and is on the run! He's been spotted all over town, cackling and leaving a trail of chaos everywhere he goes.</p>
+      <p>It's up to <strong>YOU</strong> to track him down. Solve the math challenge at each location to find out where he went next. But watch out — Finnegan is crafty, and some paths lead straight to dead ends.</p>
+      <div class="briefing">
+        <div class="briefing-title">📋 Your Briefing</div>
+        <ul>
+          <li>Track Finnegan across <strong>8 locations</strong></li>
+          <li>Solve each math challenge to find his next move</li>
+          <li>Multiple choice questions — wrong answers send you to a dead end!</li>
+          <li>Type-in questions — you must enter the exact correct answer</li>
+          <li><strong>Show your work.</strong> Finnegan is counting on you to mess up.</li>
+        </ul>
+      </div>
+      <button class="btn btn-gold" onclick="startGame()">🍀 BEGIN THE CHASE</button>
+    </div>`;
+}
+
+function buildPlaying() {
+  const s = STATIONS[currentIdx];
+  const choicesOrInput = s.type === "multiplechoice"
+    ? `<div class="choices">
+        ${s.options.map(o => `<button class="choice" onclick="handleChoice('${o.value}')">${o.label}</button>`).join("")}
+       </div>
+       <button class="hint-btn" onclick="toggleHint()">💡 Show Hint</button>
+       <div class="hint hidden" id="hint-box">${s.hint}</div>`
+    : `<input class="input" id="answer-input" type="text" placeholder="Enter your answer..."
+         onkeydown="if(event.key==='Enter')submitAnswer()" />
+       <div class="error hidden" id="error-box"></div>
+       <button class="hint-btn" onclick="toggleHint()">💡 Show Hint</button>
+       <div class="hint hidden" id="hint-box">${s.hint}</div>
+       <button class="btn btn-gold" onclick="submitAnswer()">Submit Answer →</button>`;
+
+  return `
+    <div class="card">
+      <div class="loc-badge">${s.emoji} ${s.location}</div>
+      <div class="sighting">☘ ${s.sighting}</div>
+      <div class="topic-badge">📐 ${s.mathTopic}</div>
+      <div class="narrative">${s.narrative.replace(/\n/g,"<br/>")}</div>
+      <hr class="divider"/>
+      <div class="q-label">🔍 Your Challenge — Station ${s.id} of ${STATIONS.length}</div>
+      <div class="question">${s.question.replace(/\n/g,"<br/>")}</div>
+      ${choicesOrInput}
+    </div>`;
+}
+
+function buildDead() {
+  return `
+    <div class="card dead-card">
+      <div class="big-emoji">🚫</div>
+      <div class="dead-title">DEAD END!</div>
+      <div class="dead-loc">📍 ${deadEndInfo.location}</div>
+      <div class="dead-text">"${deadEndInfo.text}"<br/><br/>
+        <span class="dead-note">— Finnegan was NOT here. Head back and recalculate!</span>
+      </div>
+      <button class="btn btn-red" onclick="goBack()">← Go Back &amp; Try Again</button>
+    </div>`;
+}
+
+function buildSuccess() {
+  const s = STATIONS[currentIdx];
+  const isLast = currentIdx === STATIONS.length - 1;
+  return `
+    <div class="card success-card">
+      <div class="big-emoji">✅</div>
+      <div class="success-title">Correct! Trail Found!</div>
+      <div class="success-text">${s.successText.replace(/\n/g,"<br/>")}</div>
+      ${!isLast ? `<div class="next-label">→ Next Stop: ${STATIONS[currentIdx+1].location}</div>` : ""}
+      <button class="btn btn-gold" onclick="goNext()">
+        ${isLast ? "🏆 Claim the Gold!" : "Continue the Chase →"}
+      </button>
+    </div>`;
+}
+
+function buildComplete() {
+  return `
+    <div class="header">
+      <div class="title">☘️ FINNEGAN'S GREAT ESCAPE ☘️</div>
+      <div class="subtitle">A St. Patrick's Day Math Mystery</div>
+    </div>
+    <div class="card complete-card">
+      <div class="comp-title">🏆 THE GOLD IS YOURS! 🏆</div>
+      <div class="comp-sub">Case Closed · Finnegan Caught · Math Mastered</div>
+      <div class="gold-bounce">🪙</div>
+      <div class="comp-text">Finnegan reads your final answer. He stares at it. Then at you. Then back at the answer.<br/><br/>
+      The smugness drains slowly and painfully from his face.<br/><br/>
+      <em>"...Fine. You win. This time."</em><br/><br/>
+      He kicks the Pot of Gold across the grass toward you. Eight stations, eight problems, one very grumpy leprechaun — and the gold is SAFE! 🎉☘️🌈</div>
+      <div class="stats">
+        <div class="stat"><div class="stat-val">8</div><div class="stat-lbl">Stations</div></div>
+        <div class="stat"><div class="stat-val">${mistakeCount}</div><div class="stat-lbl">Wrong Turns</div></div>
+        <div class="stat"><div class="stat-val">🍀</div><div class="stat-lbl">Gold Recovered</div></div>
+      </div>
+    </div>`;
+}
+
+// ---- EVENTS ----
+function attachEvents() {}
+
+function startGame() { screen = "playing"; render(); }
+
+function handleChoice(val) {
+  const s = STATIONS[currentIdx];
+  if (val === s.correctOption) {
+    completedIds.push(currentIdx);
+    screen = "success";
+  } else {
+    mistakeCount++;
+    deadEndInfo = s.deadEnds[val];
+    screen = "dead";
+  }
+  render();
+}
+
+function submitAnswer() {
+  const s    = STATIONS[currentIdx];
+  const input = document.getElementById("answer-input");
+  const errBox = document.getElementById("error-box");
+  const raw  = input ? input.value.trim().toLowerCase().replace(/\s/g,"") : "";
+  const correct = s.answer.toLowerCase().replace(/\s/g,"");
+  if (raw === correct) {
+    completedIds.push(currentIdx);
+    screen = "success";
+    render();
+  } else {
+    mistakeCount++;
+    errBox.textContent = "Not quite! Check your work and try again. 🔍";
+    errBox.classList.remove("hidden");
+  }
+}
+
+function toggleHint() {
+  const h = document.getElementById("hint-box");
+  const b = document.querySelector(".hint-btn");
+  if (h.classList.contains("hidden")) {
+    h.classList.remove("hidden");
+    b.textContent = "🙈 Hide Hint";
+  } else {
+    h.classList.add("hidden");
+    b.textContent = "💡 Show Hint";
+  }
+}
+
+function goBack()  { screen = "playing"; render(); }
+
+function goNext() {
+  if (currentIdx === STATIONS.length - 1) {
+    screen = "complete";
+  } else {
+    currentIdx++;
+    screen = "playing";
+  }
+  render();
+}
+
+window.onload = () => render();
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0d2b0d 0%, #051205 50%, #0a1f0a 100%);
+    font-family: 'Lora', Georgia, serif;
+    color: #f4e4c1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #app { width: 100%; max-width: 740px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  /* HEADER */
+  .header { text-align: center; padding: 20px 0 8px; width: 100%; }
+  .title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(18px, 5vw, 36px);
+    font-weight: 900;
+    color: #d4af37;
+    text-shadow: 0 0 20px rgba(212,175,55,0.4), 2px 2px 0 #051205;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(9px, 2vw, 12px);
+    color: #7ab852;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* PROGRESS DOTS */
+  .dots { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; margin: 14px 0 4px; }
+  .dot {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 2px solid #2d5a2d; background: transparent;
+    transition: all 0.4s;
+  }
+  .dot.done  { background: #4caf50; border-color: #4caf50; box-shadow: 0 0 6px #4caf50; }
+  .dot.current {
+    background: #d4af37; border-color: #d4af37;
+    box-shadow: 0 0 12px rgba(212,175,55,0.8);
+    animation: glow 2s infinite;
+  }
+
+  /* CARD */
+  .card {
+    background: linear-gradient(145deg, #1e4a1e 0%, #132d13 100%);
+    border: 2px solid #d4af37;
+    border-radius: 16px;
+    padding: 28px;
+    width: 100%;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(212,175,55,0.12);
+    animation: fadeUp 0.45s ease;
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .card::before {
+    content: ''; position: absolute;
+    top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  }
+
+  /* BADGES */
+  .loc-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 20px; padding: 5px 14px;
+    font-family: 'Cinzel', serif; font-size: 13px;
+    color: #d4af37; margin-bottom: 6px; letter-spacing: 1px;
+  }
+  .sighting { font-size: 11px; color: #7ab852; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; font-style: italic; }
+  .topic-badge {
+    display: inline-block;
+    background: rgba(122,184,82,0.12); border: 1px solid rgba(122,184,82,0.35);
+    border-radius: 4px; padding: 3px 10px;
+    font-size: 11px; color: #7ab852; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+
+  /* NARRATIVE */
+  .narrative {
+    font-size: 14.5px; line-height: 1.8; color: #e4d4a0;
+    font-style: italic; padding: 16px 18px;
+    background: rgba(0,0,0,0.22);
+    border-left: 3px solid rgba(212,175,55,0.28);
+    border-radius: 0 8px 8px 0; margin-bottom: 22px;
+  }
+  .divider { border: none; border-top: 1px solid rgba(212,175,55,0.18); margin: 18px 0; }
+  .q-label { font-family: 'Cinzel', serif; font-size: 12px; color: #d4af37; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .question { font-size: 15.5px; line-height: 1.75; color: #f4e4c1; margin-bottom: 20px; font-weight: 600; }
+
+  /* INPUT */
+  .input {
+    width: 100%; background: rgba(0,0,0,0.28);
+    border: 2px solid rgba(212,175,55,0.38); border-radius: 8px;
+    padding: 13px 16px; font-size: 18px; color: #f4e4c1;
+    font-family: 'Lora', serif; outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s; margin-bottom: 10px;
+  }
+  .input:focus { border-color: #d4af37; box-shadow: 0 0 0 3px rgba(212,175,55,0.14); }
+  .input::placeholder { color: rgba(244,228,193,0.28); }
+  .error {
+    color: #f87171; font-size: 13.5px; margin-bottom: 12px;
+    padding: 8px 12px; background: rgba(248,113,113,0.09);
+    border-radius: 6px; border-left: 3px solid #f87171;
+  }
+
+  /* HINT */
+  .hint-btn {
+    background: transparent; border: 1px solid rgba(122,184,82,0.38);
+    color: #7ab852; padding: 5px 14px; border-radius: 20px;
+    font-size: 12px; cursor: pointer; margin-bottom: 12px;
+    font-family: 'Lora', serif; transition: all 0.2s; display: inline-block;
+  }
+  .hint-btn:hover { background: rgba(122,184,82,0.1); }
+  .hint {
+    background: rgba(122,184,82,0.07); border: 1px solid rgba(122,184,82,0.28);
+    border-radius: 8px; padding: 11px 15px;
+    font-size: 13.5px; color: #a0d070; margin-bottom: 16px; line-height: 1.65;
+  }
+  .hidden { display: none !important; }
+
+  /* BUTTONS */
+  .btn {
+    display: block; width: 100%; padding: 15px;
+    font-family: 'Cinzel', serif; font-size: 15px;
+    font-weight: 700; letter-spacing: 2px;
+    border: none; border-radius: 10px; cursor: pointer;
+    transition: all 0.2s; text-transform: uppercase; margin-top: 6px;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #c9a227, #e8c040);
+    color: #0d2b0d; box-shadow: 0 4px 15px rgba(212,175,55,0.28);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(212,175,55,0.48); }
+  .btn-gold:active { transform: translateY(0); }
+  .btn-red {
+    background: transparent; border: 2px solid #ef4444;
+    color: #ef4444; padding: 13px; border-radius: 10px;
+    font-family: 'Cinzel', serif; font-size: 13px;
+    font-weight: 700; letter-spacing: 2px; cursor: pointer;
+    width: 100%; transition: all 0.2s; text-transform: uppercase; margin-top: 6px;
+  }
+  .btn-red:hover { background: rgba(239,68,68,0.1); }
+
+  /* MULTIPLE CHOICE */
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  .choice {
+    background: rgba(0,0,0,0.22); border: 2px solid rgba(212,175,55,0.22);
+    border-radius: 10px; padding: 18px 14px;
+    font-size: 17px; font-weight: 600; color: #f4e4c1;
+    cursor: pointer; font-family: 'Lora', serif;
+    transition: all 0.2s; text-align: center;
+  }
+  .choice:hover {
+    border-color: #d4af37; background: rgba(212,175,55,0.1);
+    transform: translateY(-2px); box-shadow: 0 5px 14px rgba(212,175,55,0.2);
+  }
+
+  /* DEAD END */
+  .dead-card {
+    background: linear-gradient(145deg, #3d1212, #250a0a) !important;
+    border-color: #ef4444 !important;
+    text-align: center;
+  }
+  .big-emoji { font-size: 56px; margin-bottom: 12px; }
+  .dead-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 4vw, 32px);
+    color: #ef4444; font-weight: 900; margin-bottom: 6px;
+    text-shadow: 0 0 20px rgba(239,68,68,0.4);
+  }
+  .dead-loc { font-size: 12px; color: rgba(239,68,68,0.65); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+  .dead-text { font-size: 15.5px; line-height: 1.75; color: #fca5a5; margin-bottom: 24px; font-style: italic; }
+  .dead-note { font-style: normal; color: #f87171; font-size: 13px; }
+
+  /* SUCCESS */
+  .success-card {
+    background: linear-gradient(145deg, #0f3a1a, #091f0e) !important;
+    border-color: #4caf50 !important;
+    text-align: center;
+  }
+  .success-title {
+    font-family: 'Cinzel', serif; font-size: 20px;
+    color: #4caf50; font-weight: 700;
+    margin-bottom: 14px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .success-text { font-size: 15.5px; line-height: 1.8; color: #e4d4a0; margin-bottom: 22px; font-style: italic; }
+  .next-label { font-size: 12px; color: #7ab852; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; }
+
+  /* INTRO */
+  .intro-card { text-align: center; }
+  .intro-card p { font-size: 15px; line-height: 1.85; color: #e4d4a0; margin-bottom: 16px; text-align: left; }
+  .briefing {
+    background: rgba(212,175,55,0.05); border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 10px; padding: 16px 20px; text-align: left; margin-bottom: 24px;
+  }
+  .briefing-title { font-family: 'Cinzel', serif; color: #d4af37; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .briefing ul { list-style: none; }
+  .briefing li { font-size: 13.5px; color: #c0a870; line-height: 2.1; padding-left: 22px; position: relative; }
+  .briefing li::before { content: '☘'; position: absolute; left: 0; color: #4caf50; font-size: 11px; top: 3px; }
+
+  /* COMPLETE */
+  .complete-card {
+    background: linear-gradient(145deg, #2a1e00, #1a1200) !important;
+    border: 3px solid #d4af37 !important;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(212,175,55,0.18) !important;
+  }
+  .comp-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(18px, 4vw, 30px);
+    font-weight: 900; color: #d4af37;
+    text-shadow: 0 0 30px rgba(212,175,55,0.6);
+    margin-bottom: 6px; letter-spacing: 2px;
+  }
+  .comp-sub { color: #7ab852; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; }
+  .gold-bounce { font-size: 72px; display: block; margin: 16px 0; animation: bounce 1.2s ease infinite; }
+  .comp-text { font-size: 16px; line-height: 1.85; color: #f4e4c1; font-style: italic; margin-bottom: 24px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .stat { background: rgba(212,175,55,0.07); border: 1px solid rgba(212,175,55,0.22); border-radius: 10px; padding: 16px 8px; }
+  .stat-val { font-family: 'Cinzel', serif; font-size: 26px; color: #d4af37; font-weight: 700; }
+  .stat-lbl { font-size: 10px; color: rgba(244,228,193,0.45); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes pop      { 0%{transform:scale(0.85);} 60%{transform:scale(1.05);} 100%{transform:scale(1);} }
+  @keyframes bounce   { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+  @keyframes glow     { 0%,100%{box-shadow:0 0 6px rgba(212,175,55,0.5);} 50%{box-shadow:0 0 18px rgba(212,175,55,1);} }
+
+  @media (max-width: 480px) {
+    .choices { grid-template-columns: 1fr; }
+    .stats   { grid-template-columns: 1fr; }
+    .card    { padding: 20px 16px; }
+  }
+</style>
+
+<div id="app"></div>
+
+</body>
+</html>
